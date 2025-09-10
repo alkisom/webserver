@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Materi Web Server (Debian 12)</title>
+  <style>
+    :root {
+      --primary-bg: #2c3e50;
+      --secondary-bg: #ecf0f1;
+      --primary-text: #2d3436;
+      --secondary-text: #636e72;
+      --accent-color: #f39c12;
+      --border-color: #bdc3c7;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      display: flex;
+      min-height: 100vh;
+      background-color: var(--secondary-bg);
+      line-height: 1.6;
+    }
+    nav {
+      width: 250px;
+      background: var(--primary-bg);
+      color: white;
+      padding: 20px;
+      box-sizing: border-box;
+      position: fixed;
+      height: 100%;
+      overflow-y: auto;
+    }
+    nav h2 {
+      font-size: 1.2em;
+      margin-top: 0;
+      margin-bottom: 20px;
+      color: #f1c40f;
+      text-transform: uppercase;
+    }
+    nav ul {
+      list-style: none;
+      padding: 0;
+    }
+    nav ul li {
+      margin-bottom: 15px;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 1em;
+      transition: color 0.2s;
+    }
+    nav ul li a:hover {
+      color: var(--accent-color);
+    }
+    .lkpd-btn {
+      display: block;
+      background: var(--accent-color);
+      color: white;
+      padding: 10px 15px;
+      border-radius: 8px;
+      text-align: center;
+      text-decoration: none;
+      font-weight: bold;
+      margin-top: 30px;
+      transition: background-color 0.2s;
+    }
+    .lkpd-btn:hover {
+      background: #e67e22;
+    }
+    main {
+      margin-left: 270px; /* nav width + padding */
+      padding: 30px;
+      flex: 1;
+      color: var(--primary-text);
+    }
+    h1 {
+      text-align: center;
+      color: var(--primary-bg);
+      margin-bottom: 40px;
+      font-size: 2.2em;
+    }
+    h2 {
+      color: #34495e;
+      margin-top: 40px;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--border-color);
+      padding-bottom: 8px;
+      font-size: 1.8em;
+    }
+    h3 {
+        font-size: 1.4em;
+        color: #34495e;
+        margin-top: 25px;
+        margin-bottom: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    table th, table td {
+      border: 1px solid #dfe6e9;
+      padding: 12px;
+      text-align: left;
+    }
+    table th {
+        background-color: #34495e;
+        color: white;
+        font-weight: bold;
+    }
+    table tr:nth-child(even) {
+        background-color: #f5f6fa;
+    }
+    ol, ul {
+      padding-left: 20px;
+      color: var(--secondary-text);
+    }
+    li {
+        margin-bottom: 8px;
+    }
+    p {
+        color: var(--secondary-text);
+        margin-bottom: 1em;
+    }
+    pre {
+      background: #2d3436;
+      color: #dfe6e9;
+      padding: 15px;
+      border-radius: 8px;
+      overflow-x: auto;
+      font-size: 0.9em;
+      white-space: pre-wrap;
+    }
+    code {
+      background: #dfe6e9;
+      color: #e74c3c;
+      font-weight: bold;
+      padding: 3px 6px;
+      border-radius: 5px;
+      font-family: "Courier New", Courier, monospace;
+    }
+    figure {
+        margin: 20px 0;
+        text-align: center;
+    }
+    figure img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    }
+    figcaption {
+        margin-top: 10px;
+        font-style: italic;
+        color: #636e72;
+        font-size: 0.9em;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <h2>Menu Navigasi</h2>
+    <ul>
+      <li><a href="#alur">Alur Tujuan Pembelajaran</a></li>
+      <li><a href="#tp">Tujuan Pembelajaran</a></li>
+      <li><a href="#materi">Materi Pembelajaran</a></li>
+      <li><a href="#langkah">Langkah Pembelajaran</a></li>
+      <li><a href="#penutup">Penutup</a></li>
+    </ul>
+    <a href="https://drive.google.com/file/d/1NNf7zIp60MvPR6f5T61urvYiBgYZ94Bt/view?usp=sharing" class="lkpd-btn" target="_blank">📄 Buka LEMBAR MATERI</a>
+<a href="https://drive.google.com/file/d/1XkHKpt9BYD5cR1nPlCFaFkUW-ivvI6oY/view?usp=sharing" class="lkpd-btn" target="_blank">📄 Buka LKPD</a>
+  </nav>
+
+  <main>
+    <h1>Materi Web Server (Instalasi Apache di Debian 12)</h1>
+
+    <section class="content-section">
+      <h2>A. Alur Tujuan Pembelajaran (ATP)</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Elemen</th>
+            <th>Capaian Pembelajaran</th>
+            <th>Tujuan Pembelajaran</th>
+            <th>Alur Tujuan Pembelajaran (ATP)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>
+              <strong>Administrasi Sistem Jaringan</strong>
+            </td>
+            <td>
+              Pada akhir fase F, peserta didik mampu menginstalasi, mengkonfigurasi, dan menguji layanan Web Server sehingga dapat diakses oleh client melalui jaringan lokal maupun internet dengan aman.
+            </td>
+            <td>
+              5.1 Menerapkan instalasi, konfigurasi dan pengujian layanan server (web server).
+            </td>
+            <td>
+              <h4>Tahap 1: Fondasi dan Perencanaan</h4>
+              <ol>
+                <li><strong>Memahami Konsep Dasar:</strong> Mempelajari arsitektur <em>client-server</em>, fungsi, dan cara kerja Web Server.</li>
+                <li><strong>Identifikasi Perangkat Lunak:</strong> Mengenali berbagai jenis Web Server (Apache, Nginx, dll.) dan karakteristiknya.</li>
+              </ol>
+    
+              <h4>Tahap 2: Instalasi dan Konfigurasi</h4>
+              <ol start="3">
+                <li><strong>Persiapan Lingkungan:</strong> Menyiapkan sistem operasi server (Debian 12) dan konfigurasi jaringan dasar.</li>
+                <li><strong>Instalasi Web Server:</strong> Melakukan instalasi paket Apache2 pada server.</li>
+                <li><strong>Konfigurasi Direktori dan Port:</strong> Melakukan konfigurasi esensial seperti direktori root dan port.</li>
+              </ol>
+    
+              <h4>Tahap 3: Manajemen Konten dan Keamanan</h4>
+              <ol start="6">
+                <li><strong>Pengelolaan Konten:</strong> Mengunggah file HTML sederhana ke direktori root.</li>
+                <li><strong>Penerapan Hak Akses:</strong> Menerapkan hak akses (<em>permissions</em>) yang aman pada file dan direktori web.</li>
+              </ol>
+    
+              <h4>Tahap 4: Pengujian dan Dokumentasi</h4>
+              <ol start="8">
+                <li><strong>Pengujian Fungsional:</strong> Mengakses Web Server dari <em>client</em> menggunakan browser.</li>
+                <li><strong>Dokumentasi:</strong> Membuat dokumentasi teknis yang merangkum seluruh proses.</li>
+              </ol>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="tp">
+      <h2>B. Tujuan Pembelajaran (TP)</h2>
+      <ol>
+        <li>Peserta didik mampu memahami konsep, fungsi, dan peran web server dalam jaringan komputer.</li>
+        <li>Peserta didik mampu melakukan instalasi, konfigurasi, serta menguji web server Apache2 di Debian 12 sehingga dapat diakses melalui browser client.</li>
+      </ol>
+    </section>
+
+    <section id="materi">
+      <h2>C. Materi Pembelajaran</h2>
+      
+      <h3>1. Apa itu Web Server?</h3>
+      <p>Web server adalah sebuah perangkat lunak (software) yang terpasang di komputer server, yang berfungsi untuk menerima permintaan (request) dari client (biasanya melalui browser) dan mengirimkan kembali respon berupa halaman web. Komunikasi ini umumnya menggunakan protokol <b>HTTP</b> atau <b>HTTPS</b>.</p>
+      <p>Sederhananya, saat Anda mengetik alamat website di browser, web server inilah yang bekerja di belakang layar untuk menemukan dan mengirimkan konten website tersebut ke layar Anda.</p>
+      <p><b>Contoh Web Server Populer:</b></p>
+      <ul>
+        <li><b>Apache HTTP Server:</b> Salah satu web server tertua, sangat fleksibel dan banyak digunakan.</li>
+        <li><b>Nginx:</b> Populer karena performa tinggi dan efisien dalam menangani banyak koneksi.</li>
+        <li><b>Microsoft IIS:</b> Web server khusus untuk lingkungan sistem operasi Windows.</li>
+        <li><b>LiteSpeed:</b> Dikenal karena kecepatannya yang seringkali mengungguli Apache.</li>
+      </ul>
+      <figure>
+        <img src="gambar1.png" alt="Grafik Penggunaan Web Server">
+        <figcaption>Persentase Penggunaan Aplikasi Web Server (Sumber: W3Techs, September 2025)</figcaption>
+      </figure>
+
+      <h3>2. Prinsip dan Cara Kerja Web Server</h3>
+      <ol>
+        <li>
+          <b>Konsep Client-Server</b>
+          <p>Arsitektur ini melibatkan dua pihak: <b>Client</b> (perangkat Anda yang meminta informasi, misal: laptop dengan browser Chrome) dan <b>Server</b> (komputer tempat website disimpan). Client mengirim permintaan, dan Server memberikan jawaban.</p>
+        </li>
+        <li>
+          <b>Proses Permintaan (Request)</b>
+          <p>Saat Anda mengakses website, browser akan mengirimkan request HTTP/HTTPS ke alamat IP server. Request ini berisi informasi halaman apa yang Anda inginkan.</p>
+          <ul>
+            <li><b>HTTP (Port 80):</b> Data dikirim secara terbuka (tanpa enkripsi).</li>
+            <li><b>HTTPS (Port 443):</b> Data dilindungi dengan enkripsi SSL/TLS, sehingga jauh lebih aman.</li>
+          </ul>
+        </li>
+        <li>
+          <b>Respon dari Web Server</b>
+          <p>Server akan memproses permintaan. Jika file/halaman yang diminta ditemukan, server akan mengirimkannya kembali ke browser. Jika tidak, server akan mengirimkan kode error, contohnya <code>404 Not Found</code> yang terkenal itu.</p>
+        </li>
+        <li>
+          <b>Rendering Halaman</b>
+          <p>Browser menerima file (HTML, CSS, JavaScript, gambar) dari server, lalu "merakit" atau menerjemahkannya menjadi tampilan visual yang bisa Anda lihat dan interaksikan. Proses ini disebut <b>rendering</b>.</p>
+        </li>
+      </ol>
+
+      <h3>3. Instalasi dan Konfigurasi Apache di Debian 12</h3>
+      
+      <h4>Langkah 1: Atur Jaringan VirtualBox (Client-Server)</h4>
+      <p>Pastikan mesin virtual Debian (server) dan komputer Anda (client) bisa saling terhubung.</p>
+      <ul>
+          <li><b>Metode Utama (Bridged Adapter):</b> Atur network adapter VM ke "Bridged Adapter" dan pilih koneksi aktif (Wi-Fi/LAN). Ini akan membuat VM seolah-olah terhubung langsung ke router dan mendapatkan IP satu jaringan dengan komputer Anda.</li>
+          <li><b>Cek Koneksi:</b>
+              <ol>
+                  <li>Cek IP Debian dengan perintah: <code>ip a</code></li>
+                  <li>Dari komputer Anda (Windows/Mac), buka CMD/Terminal dan ping IP Debian: <code>ping IP_DEBIAN_ANDA</code></li>
+              </ol>
+          </li>
+      </ul>
+      <figure>
+        <img src="gambar2.png" alt="Cek IP dan Ping">
+        <figcaption>Contoh Atur Networ VM Bridge Adapter.</figcaption>
+      </figure>
+<figure>
+        <img src="gambar3.png" alt="Cek IP dan Ping">
+        <figcaption>Contoh Cek IP Debian dan Tes koneksi internet dari VM Debian.</figcaption>
+      </figure>
+<figure>
+        <img src="gambar4.png" alt="Cek IP dan Ping">
+        <figcaption>Contoh  uji ping dari client.</figcaption>
+      </figure>
+
+      <h4>Langkah 2: Instalasi Apache2</h4>
+      <p>Buka terminal di Debian, lalu jalankan perintah berikut untuk update daftar paket dan menginstal Apache2.</p>
+      <pre><code> apt update
+ apt install apache2 -y</code></pre>
+      <p>Setelah selesai, cek status layanan Apache untuk memastikan sudah berjalan:</p>
+      <pre><code>systemctl status apache2</code></pre>
+      <p>Buka browser di komputer client Anda dan ketik <code>http://IP_DEBIAN_ANDA</code>. Jika instalasi berhasil, Anda akan melihat halaman default Apache.</p>
+       <figure>
+        <img src="gambar5.png" alt="Halaman Default Apache2">
+        <figcaption>Tampilan halaman "It works!" dari Apache2.</figcaption>
+      </figure>
+
+      <h4>Langkah 3: Membuat Direktori Website</h4>
+      <p>Secara default, file website disimpan di <code>/var/www/html</code>. Kita akan membuat folder baru di dalamnya untuk proyek kelompok.</p>
+      <pre><code> mkdir /var/www/html/kelompok1</code></pre>
+      
+      <h4>Langkah 4: Membuat Halaman HTML Sederhana</h4>
+      <p>Buat file <code>index.html</code> di dalam folder baru tersebut menggunakan editor teks seperti nano.</p>
+      <pre><code> nano /var/www/html/kelompok1/index.html</code></pre>
+      <p>Isi file dengan kode HTML berikut, lalu simpan (Ctrl+X, lalu Y, lalu Enter).</p>
+     <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;Tugas Kelompok&lt;/title&gt;
+    &lt;style&gt;
+        body { font-family: sans-serif; text-align: center; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; border: 1px solid black; }
+        th, td { border: 1px solid black; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; text-align: center; }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;h1&gt;Selamat Datang di Website SMK IT Baitunnur&lt;/h1&gt;
+    &lt;h1&gt;Hasil Kerja Kelompok 1&lt;/h1&gt;
+
+    &lt;table&gt;
+        &lt;tr&gt;
+            &lt;th colspan="2"&gt;Data Kelompok&lt;/th&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Nama Kelompok&lt;/td&gt;
+            &lt;td&gt;Kelompok 3&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Anggota&lt;/td&gt;
+            &lt;td&gt;
+                &lt;ol&gt;
+                    &lt;li&gt;Anggota 1&lt;/li&gt;
+                    &lt;li&gt;Anggota 2&lt;/li&gt;
+                    &lt;li&gt;Anggota 3&lt;/li&gt;
+                    &lt;li&gt;Anggota 4&lt;/li&gt;
+                    &lt;li&gt;Anggota 5&lt;/li&gt;
+                &lt;/ol&gt;
+            &lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Kelas&lt;/td&gt;
+            &lt;td&gt;XI TJKT&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Asal Sekolah&lt;/td&gt;
+            &lt;td&gt;SMK IT Baitunnur&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Proyek&lt;/td&gt;
+            &lt;td&gt;Pembuatan Website Profil Sekolah&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/table&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+    <figure>
+        <img src="gambar9.png" alt="Hasil Tampilan Website">
+        <figcaption>Hasil akhir website saat diakses dari browser client.</figcaption>
+      </figure>
+    </section>
+
+    <section id="langkah">
+        <h2>D. Langkah Pembelajaran Praktik</h2>
+        <ol>
+          <li><strong>Persiapan Jaringan:</strong> Buka VirtualBox, atur Network Adapter Debian ke mode "Bridged", dan nyalakan VM.</li>
+          <li><strong>Cek Konektivitas:</strong> Catat IP Address server Debian dan lakukan `ping` dari komputer client untuk memastikan kedua perangkat terhubung.</li>
+          <li><strong>Instalasi Server:</strong> Jalankan perintah `apt update` dan `apt install apache2 -y` di terminal Debian.</li>
+          <li><strong>Verifikasi Instalasi:</strong> Buka browser client, akses IP server, dan pastikan halaman default Apache muncul.</li>
+          <li><strong>Pembuatan Konten:</strong> Buat folder proyek (misal: `kelompok1`) dan buat file `index.html` di dalamnya dengan konten data kelompok.</li>
+          <li><strong>Pengujian Akhir:</strong> Akses website dari browser client dengan format `http://IP_SERVER/nama_folder` untuk melihat hasilnya.</li>
+        </ol>
+    </section>
+
+    <section id="penutup">
+      <h2>E. Penutup</h2>
+      <p>Selamat! Dengan mengikuti langkah-langkah di atas, Anda telah berhasil memahami konsep dasar, melakukan instalasi, dan mengonfigurasi sebuah web server sederhana menggunakan Apache di Debian 12. Kemampuan ini adalah fondasi penting dalam dunia administrasi sistem dan pengembangan web.</p>
+    </section>
+  </main>
+</body>
+</html>
